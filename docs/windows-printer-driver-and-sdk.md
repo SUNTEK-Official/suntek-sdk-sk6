@@ -118,7 +118,16 @@ Additional advanced functions in `printer.sdk.esc.h`:
 - **PrintText (`textSize`)**: bitwise OR of width (`0`=1x, `16`=2x, `32`=3x, ..., `112`=8x) and height (`0`=1x, `1`=2x, `2`=3x, ..., `7`=8x). Example: `0x11` (`17`) = 2x width &amp; 2x height.
 - **PrintBarCode (`bcType`)**: `65` UPC-A, `66` UPC-E, `67` EAN13, `68` EAN8, `69` CODE39, `70` ITF, `71` CODABAR, `72` CODE93, `73` CODE128. `width`: `1..6`, `height`: `1..255`, `hriPosition`: `0` None, `1` Above, `2` Below, `3` Both.
 - **PrintSymbol (`type`)**: `101` PDF417, `102` Truncated PDF417, `103` QR Code Model 1, `104` QR Code Model 2. For QR Code, `errLevel`: `48`=L(7%), `49`=M(15%), `50`=Q(25%), `51`=H(30%).
-- **PrintImage (`scaleMode`)**: `0` Normal, `1` Double width, `2` Double height, `3` Quadruple.
+- **PrintImage (`scaleMode`)**: `0` Normal, `1` Double width, `2` Double height, `3` Quadruple. **80 mm printable width limit**: `576` dots (`72` bytes/row) in Normal/Double-height mode, or `288` dots in Double-width/Quadruple mode.
+
+> [!WARNING]
+> **Image Width &amp; Buffer Limit (`PrintImage` / `PrintImageW`)**:
+> `PrintImage` / `PrintImageW` does **not** automatically resize oversized images. Passing a wide or tall PC photo directly (width `> 576` px or oversized height) causes the printer firmware to reject the raster header and fall back to text mode, printing meters of `?` characters.
+>
+> For arbitrary user-selected images, always preprocess in your application before printing:
+> 1. Composite transparent PNGs onto a solid **white** background and resize proportionally to `<= 576` px (`<= 288` px if double-width).
+> 2. Convert to 1-bit monochrome (threshold or Floyd-Steinberg dithering).
+> 3. Transmit via `WriteData` in `128`-row horizontal `GS v 0` (`1D 76 30`) bands (so `yH = 0` and each band stays under ~9.2 KB).
 
 #### `GetPrinterState` Status Bitmask
 

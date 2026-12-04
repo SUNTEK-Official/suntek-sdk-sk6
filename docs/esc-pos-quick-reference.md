@@ -74,6 +74,16 @@ Example printing `"Welcome pos test"` (16 bytes -> `len + 3 = 19 = 0x13`):
 1D 28 6B 03 00 31 51 30
 ```
 
+### 3.3 Raster Bit Image (`GS v 0`)
+
+```text
+1D 76 30 m xL xH yL yH d1...dk
+```
+
+- `m`: `0` Normal (`200x200 DPI`), `1` Double-width, `2` Double-height, `3` Quadruple.
+- `xL + xH * 256`: horizontal bytes per row (`<= 72` bytes = `576` dots max on 80 mm paper; MSB first, `1` = black dot, `0` = white).
+- `yL + yH * 256`: vertical dot rows (`k = widthBytes * rows`). For tall images, split into `128`-row horizontal bands (`yL = 0x80, yH = 0x00`) to avoid exceeding printer receive buffer limits or printing garbled `?` text.
+
 ---
 
 ## 4. Real-Time Status Query (`DLE EOT n`)
