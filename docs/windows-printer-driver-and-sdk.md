@@ -111,7 +111,7 @@ Additional advanced functions in `printer.sdk.esc.h`:
 - **NV Bitmaps**: `DefineNVImageCompatible` / `DefineNVImageCompatibleW`, `PrintNVImageCompatible`
 - **Page Mode**: `SelectPageMode`, `SelectStandardMode`, `SetPrintAreaInPageMode`, `SelectPrintDirectionInPageMode`, `SetAbsolutePrintPosition`, `SetAbsoluteVerticalPrintPositionInPageMode`, `PrintDataInPageMode`, `PrintAndReturnStandardMode`, `CancelPrintDataInPageMode`
 - **Black Mark**: `EnableBlackMark`, `GoHomeWithBlackMark`, `SetBlackMarkDistance`, `SetBlackMarkHeight`, `SetBlackMarkAdjust`
-- **Other**: `ESC_Beep`, `SetPrintSpeed`, `DefineUserDefinedCharacters`, `DeleteUserDefinedCharacter`, `EnableUserDefinedCharacter`, `FirmwareUpgrade`
+- **Other**: `ESC_Beep`, `SetPrintSpeed`, `SetCharacterPitch`, `SetHorizontalAndVerticalMotionUnits`, `PositionNextLabel`, `DefineUserDefinedCharacters`, `DeleteUserDefinedCharacter`, `EnableUserDefinedCharacter`, `FirmwareUpgrade`
 
 #### Key Constants (`PrintText` / `PrintBarCode` / `PrintSymbol` / `PrintImage`)
 

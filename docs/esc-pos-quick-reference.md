@@ -34,7 +34,7 @@ The SK6 and SK6W integrated 80 mm thermal receipt printer implements the standar
 | **Character size** | `GS ! n` | `1D 21 n` | Bits 0-2 height (`0..7` -> 1x..8x); bits 4-7 width (`0x00..0x70` -> 1x..8x). Example: `0x11` = 2x width &amp; height |
 | **Code page** | `ESC t n` | `1B 74 n` | `0` PC437, `2` PC850, `16` WPC1252, `17` PC866, `18` PC852, `19` PC858 |
 | **International charset** | `ESC R n` | `1B 52 n` | `0` USA, `1` France, `2` Germany, `3` UK, `8` Japan, `15` Chinese |
-| **Cut paper** | `GS V m` | `1D 56 m` | `m = 0`/`48` Full cut, `1`/`49` Partial cut; or `1D 56 42 n` (feed `n` units then partial cut) |
+| **Cut paper** | `GS V m` | `1D 56 m` | `m = 0`/`48` One point left uncut, `1`/`49` Partial cut (partial cut only); or `1D 56 42 n` (feed `n` units then partial cut) |
 | **Open cash drawer** | `ESC p m t1 t2` | `1B 70 m t1 t2` | `m = 0`/`48` Pin 2, `1`/`49` Pin 5; ON time = `t1 * 2 ms`, OFF time = `t2 * 2 ms` (e.g. `1B 70 00 19 FF`) |
 
 ---
