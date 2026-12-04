@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Future SK6 and SK6W peripheral integration notes and firmware updates.
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- Added the full-featured SK6W Windows WinForms printer and WS2812B LED verification demo under `windows/sample-windows-demo/` (with one-click `build-and-run.bat` and pre-bundled `suntek-sk6w-windows-demo-v1.1.0.zip` in GitHub Releases).
+- Added automatic image preprocessing (`<= 576`-dot scaling, white-background compositing, Floyd-Steinberg dithering) and `128`-row banded `GS v 0` raster printing for arbitrary PC images.
+- Documented the 80 mm `576`-dot image width limit and `GS v 0` raster command specification in `docs/windows-printer-driver-and-sdk.md` and `docs/esc-pos-quick-reference.md`.
+
+### Changed
+- Updated `docs/esc-pos-quick-reference.md` (`GS V m` cut-mode description) and completed the full 47-function `printer.sdk.esc.h` API list in `docs/windows-printer-driver-and-sdk.md`.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

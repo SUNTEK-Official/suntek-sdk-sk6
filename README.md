@@ -115,7 +115,8 @@ suntek-sdk-sk6/
 │   └── sdk/SdkApiJar_V1.250915.0914.aar      # SK6 Android system IPC library
 ├── windows/
 │   ├── printer-sdk/include/                  # Official ESC/POS C headers (printersdk.h, printer.sdk.esc.h)
-│   └── sample-csharp-esc/                    # Clean C# WinForms ESC/POS sample source
+│   ├── sample-csharp-esc/                    # Minimal WinForms ESC/POS sample source
+│   └── sample-windows-demo/                  # Full-featured SK6W printer & LED verification demo (C# 5.0 / VS)
 ├── docs/
 │   ├── windows-printer-driver-and-sdk.md     # SK6W Windows driver, Spooler fix & printer.sdk.dll reference
 │   ├── linux-printer-cups-and-raw-guide.md   # SK6W Linux CUPS (.deb/.rpm) & raw ESC/POS printing guide
@@ -181,6 +182,7 @@ Download all binary drivers, precompiled Windows SDK DLLs, Linux `.deb`/`.rpm` i
 
 | Release Asset | Target Platform | Contents | Download |
 | :--- | :--- | :--- | :--- |
+| `suntek-sk6w-windows-demo-v1.1.0.zip` | Windows 10 / 11 (x64 &amp; x86) | Full-featured SK6W 80 mm printer &amp; WS2812B LED WinForms verification demo (`printer.sdk.dll` + `build-and-run.bat`) | [Latest Release](https://github.com/SUNTEK-Official/suntek-sdk-sk6/releases/latest) |
 | `suntek-sk6w-printer-driver-windows-v2025.10.22.zip` | Windows 10 / 11 (x64 &amp; x86) | 80 mm thermal receipt printer Windows driver installer (`SUNTEK-POS80-Printer-Driver-Setup.exe`) | [Latest Release](https://github.com/SUNTEK-Official/suntek-sdk-sk6/releases/latest) |
 | `suntek-sk6w-printer-sdk-windows-esc-v2.1.5.zip` | Windows 10 / 11 (x64 &amp; x86) | ESC-only `printer.sdk.dll` / `.lib` (`x86` &amp; `x64`), C headers, C#/MFC/VB demos, and ESC/POS reference | [Latest Release](https://github.com/SUNTEK-Official/suntek-sdk-sk6/releases/latest) |
 | `suntek-sk6w-printer-driver-linux-v3.13.19.zip` | Linux (Ubuntu / Debian / Mint / RHEL) | CUPS driver packages (`printer-driver-pos_3.13.19_all.deb` &amp; `printer-driver-pos-3.13.19.noarch.rpm`) | [Latest Release](https://github.com/SUNTEK-Official/suntek-sdk-sk6/releases/latest) |

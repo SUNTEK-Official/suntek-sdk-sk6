@@ -50,7 +50,7 @@ Because diagnostic utilities (`POS Printer Test` / `printer.sdk.dll`) write dire
 
 ## 3. Windows ESC/POS SDK (`printer.sdk.dll` v2.1.5) Reference
 
-Download **`suntek-sk6w-printer-sdk-windows-esc-v2.1.5.zip`** from [**GitHub Releases**](https://github.com/SUNTEK-Official/suntek-sdk-sk6/releases). C headers are also committed at [`windows/printer-sdk/include/`](../windows/printer-sdk/include/) and a complete C# WinForms project at [`windows/sample-csharp-esc/`](../windows/sample-csharp-esc/).
+Download **`suntek-sk6w-printer-sdk-windows-esc-v2.1.5.zip`** from [**GitHub Releases**](https://github.com/SUNTEK-Official/suntek-sdk-sk6/releases). C headers are also committed at [`windows/printer-sdk/include/`](../windows/printer-sdk/include/), the minimal WinForms sample at [`windows/sample-csharp-esc/`](../windows/sample-csharp-esc/), and the full-featured SK6W printer + LED verification demo at [`windows/sample-windows-demo/`](../windows/sample-windows-demo/quick-start.md).
 
 ### 3.1 Port Connection Strings (`OpenPort`)
 
@@ -117,7 +117,7 @@ Additional advanced functions in `printer.sdk.esc.h`:
 
 - **PrintText (`textSize`)**: bitwise OR of width (`0`=1x, `16`=2x, `32`=3x, ..., `112`=8x) and height (`0`=1x, `1`=2x, `2`=3x, ..., `7`=8x). Example: `0x11` (`17`) = 2x width &amp; 2x height.
 - **PrintBarCode (`bcType`)**: `65` UPC-A, `66` UPC-E, `67` EAN13, `68` EAN8, `69` CODE39, `70` ITF, `71` CODABAR, `72` CODE93, `73` CODE128. `width`: `1..6`, `height`: `1..255`, `hriPosition`: `0` None, `1` Above, `2` Below, `3` Both.
-- **PrintSymbol (`type`)**: `101` PDF417, `102` Truncated PDF417, `103` QR Code Model 1, `104` QR Code Model 2. For QR Code, `errLevel`: `48`=L(7%), `49`=M(15%), `50`=Q(25%), `51`=H(30%).
+- **PrintSymbol (`type`)**: `49` QR Code and `48` PDF417 (verified on SK6W `printer.sdk.dll` v2.1.5; see also `101` PDF417, `102` Truncated PDF417, `103` QR Code Model 1, `104` QR Code Model 2 in firmware reference). For QR Code, `errLevel`: `48`=L(7%), `49`=M(15%), `50`=Q(25%), `51`=H(30%).
 - **PrintImage (`scaleMode`)**: `0` Normal, `1` Double width, `2` Double height, `3` Quadruple. **80 mm printable width limit**: `576` dots (`72` bytes/row) in Normal/Double-height mode, or `288` dots in Double-width/Quadruple mode.
 
 > [!WARNING]
@@ -223,7 +223,7 @@ class ReceiptSample
             {
                 PrinterInitialize(printer);
                 PrintText(printer, "SUNTEK SK6W Kiosk\r\n", 1, 0x11);
-                PrintSymbol(printer, 104, "https://www.suntekai.com", 49, 6, 6, 1);
+                PrintSymbol(printer, 49, "https://www.suntekai.com", 49, 6, 6, 1);
                 CutPaper(printer, 1);
             }
             ClosePort(printer);
