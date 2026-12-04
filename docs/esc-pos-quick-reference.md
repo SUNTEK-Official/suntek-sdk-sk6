@@ -53,7 +53,7 @@ Set height with `GS h n` (`1D 68 n`, default `162`), module width with `GS w n` 
 
 ### 3.2 QR Code (`GS ( k`)
 
-Send the 4-step QR sequence (`cn = 0x31`):
+Send the 5-step QR sequence (`cn = 0x31`):
 
 ```text
 1. Select model (Model 2):       1D 28 6B 04 00 31 41 32 00

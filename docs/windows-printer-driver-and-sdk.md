@@ -181,7 +181,7 @@ using System.Runtime.InteropServices;
 class ReceiptSample
 {
     [DllImport("printer.sdk.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Auto)]
-    static extern IntPtr PrinterCreator(ref IntPtr printer, string model);
+    static extern int PrinterCreator(ref IntPtr printer, string model);
 
     [DllImport("printer.sdk.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Auto)]
     static extern int ReleasePrinter(IntPtr printer);
@@ -241,6 +241,7 @@ class ReceiptSample
 ```cpp
 #include "printer.sdk.esc.h"
 #include <stdio.h>
+#include <tchar.h>
 
 int main(void)
 {
@@ -248,7 +249,8 @@ int main(void)
     if (PrinterCreator(&hPrinter, "") != ERROR_CM_SUCCESS) {
         return -1;
     }
-    if (OpenPort(hPrinter, "USB,USB001") == ERROR_CM_SUCCESS) {
+    // Use PortOpen(hPrinter, "USB,USB001") if passing a plain const char* instead of TCHAR
+    if (OpenPort(hPrinter, _T("USB,USB001")) == ERROR_CM_SUCCESS) {
         PrinterInitialize(hPrinter);
         PrintText(hPrinter, "SUNTEK SK6W Receipt\r\n", 1, 0);
         CutPaper(hPrinter, 1);

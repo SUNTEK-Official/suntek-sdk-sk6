@@ -159,9 +159,8 @@ See [`docs/windows-printer-driver-and-sdk.md`](./docs/windows-printer-driver-and
 # Option A: Install CUPS .deb driver (Debian / Ubuntu / Linux Mint)
 sudo apt install ./printer-driver-pos_3.13.19_all.deb
 
-# Option B: Driverless CUPS Raw queue (recommended for raw ESC/POS apps)
-sudo lpadmin -p suntek-pos80 -E -v usbraw:/dev/usb/lp0 -m raw
-printf '\x1b@SUNTEK SK6W Test\n\n\n\x1dV\x01' | lp -d suntek-pos80 -o raw
+# Option B: Direct raw ESC/POS test (see docs/linux-printer-cups-and-raw-guide.md for CUPS usbraw setup)
+printf '\x1b@SUNTEK SK6W Test\n\n\n\x1dV\x01' | sudo tee /dev/usb/lp0 > /dev/null
 ```
 
 See [`docs/linux-printer-cups-and-raw-guide.md`](./docs/linux-printer-cups-and-raw-guide.md) for `.rpm` instructions, USB quirks, and cron notes.
